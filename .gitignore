@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+build/
+dist/
+coverage/
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime JSON database
+data/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE folders
+.vscode/
+.idea/

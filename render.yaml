@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: educonta-cloud
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_GOOGLE_EMAIL
+        value: bjshupingahua@unsm.edu.pe
+      - key: VITE_ADMIN_GOOGLE_EMAIL
+        value: bjshupingahua@unsm.edu.pe
+      - key: GOOGLE_CLIENT_EMAIL
+        sync: false
+      - key: GOOGLE_PRIVATE_KEY
+        sync: false
+      - key: GOOGLE_SPREADSHEET_ID
+        sync: false
+      - key: GOOGLE_DRIVE_FOLDER_ID
+        sync: false

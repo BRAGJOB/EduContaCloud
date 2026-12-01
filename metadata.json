@@ -1,0 +1,6 @@
+{
+  "name": "EduConta Cloud - Gestión Escolar",
+  "description": "Sistema integral de tesorería y gestión de padres para centros educativos con base de datos en Google Sheets, comprobantes en Google Drive y portal móvil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
