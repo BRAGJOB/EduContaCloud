@@ -54,16 +54,18 @@ git push -u origin main
 
 El repositorio incluye archivos listos para desplegar sin configuración adicional:
 
-### Opción A: Render (`render.yaml`)
-1. Crea un **New Web Service** o **Blueprint** en [Render](https://render.com) conectado a tu repositorio de GitHub.
-2. Render detectará automáticamente `render.yaml` (`npm install && npm run build`, `npm start`, Node `22`, healthcheck `/api/health`).
-3. En **Environment Variables**, agrega opcionalmente tus credenciales de Service Account si deseas sincronización automática en segundo plano con Google Sheets y Drive sin iniciar sesión de Google:
+### Opción A: Render (`render.yaml` o New Web Service)
+1. Crea un **Blueprint** (recomendado, lee `render.yaml` automáticamente) o un **New Web Service** en [Render](https://render.com) conectado a tu repositorio de GitHub.
+2. Si usas **New Web Service** manual, verifica estos comandos:
+   - **Runtime:** `Node`
+   - **Build Command:** `npm install --include=dev && npm run build` (o `bun install && bun run build`)
+   - **Start Command:** `npm start`
+   - **Health Check Path:** `/api/health`
+3. En **Environment Variables**, agrega:
+   - `NODE_VERSION`: `22`
    - `ADMIN_GOOGLE_EMAIL`: `bjshupingahua@unsm.edu.pe`
    - `VITE_ADMIN_GOOGLE_EMAIL`: `bjshupingahua@unsm.edu.pe`
-   - `GOOGLE_CLIENT_EMAIL`
-   - `GOOGLE_PRIVATE_KEY`
-   - `GOOGLE_SPREADSHEET_ID` (opcional)
-   - `GOOGLE_DRIVE_FOLDER_ID` (opcional)
+   - Opcional (sincronización automática en segundo plano con Google Sheets/Drive): `GOOGLE_CLIENT_EMAIL`, `GOOGLE_PRIVATE_KEY`, `GOOGLE_SPREADSHEET_ID`, `GOOGLE_DRIVE_FOLDER_ID`
 
 ### Opción B: Railway (`railway.json`)
 1. Crea un nuevo proyecto en [Railway](https://railway.app) → **Deploy from GitHub repo**.
